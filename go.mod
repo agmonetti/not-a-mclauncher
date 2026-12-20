@@ -7,7 +7,7 @@ require (
 	github.com/charmbracelet/bubbletea v1.3.11
 	github.com/charmbracelet/lipgloss v1.1.1
 	github.com/google/uuid v1.6.0
-	github.com/mattn/go-runewidth v0.0.32
+	github.com/mattn/go-runewidth v0.0.33
 	golang.org/x/sys v0.51.0
 	golang.org/x/text v0.45.0
 )
