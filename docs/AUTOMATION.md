@@ -34,7 +34,7 @@ The reusable `validate.yml` workflow performs:
 - Cross-compilation of Linux amd64/arm64, macOS amd64/arm64, and Windows amd64.
 
 Go comes from `go.mod`, keeping local builds, tests, and release builds aligned.
-The baseline was updated to Go 1.26.11 and `golang.org/x/text` v0.39.0 to address
+The baseline was updated to Go 1.26.12 and `golang.org/x/text` v0.39.0 to address
 reachable vulnerabilities detected while introducing these checks.
 Coverage reports and build outputs are retained as workflow artifacts for seven
 days. CI artifacts use version `dev`, which disables update notifications.
@@ -44,9 +44,11 @@ does not mistake the system `/var` alias for an unsafe application directory.
 Interactive TUI, live Microsoft login, and launching real Minecraft still need
 manual smoke testing before a release.
 
-Actions are pinned to commit SHAs. Dependabot opens weekly PRs for Go modules and
-Actions; review them through the same CI. The actionlint and govulncheck versions
-are pinned directly in `validate.yml` and must be updated there when needed.
+Actions are pinned to commit SHAs. Go, its modules, and Actions are updated
+manually; there are no automatic dependency PRs. When the vulnerability check
+reports the Go standard library, raise the `go` version in `go.mod`. The
+actionlint and govulncheck versions are pinned directly in `validate.yml` and must
+be updated there when needed.
 Only the release publication job receives `contents: write`; no custom secret or
 personal access token is needed.
 
